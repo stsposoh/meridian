@@ -1,0 +1,662 @@
+.explorer__layer {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  overflow: hidden;
+  background: var(--c-night);
+  color: var(--c-salt);
+}
+
+.xbar {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem var(--margin);
+  background: var(--c-night);
+
+  &__back {
+    padding: 0.5rem 0;
+    border: 0;
+    background: none;
+    font-size: var(--fs-caption);
+    cursor: pointer;
+  }
+
+  &__end {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+}
+
+.minimap {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.625rem;
+  font-size: var(--fs-caption);
+  font-variant-numeric: tabular-nums;
+
+  line {
+    stroke: rgb(237 238 234 / 0.3);
+    stroke-width: 1;
+  }
+
+  line.is-here {
+    stroke: var(--c-sun);
+    stroke-width: 2.6;
+  }
+
+  &__svg {
+    width: auto;
+    height: 3.5rem;
+  }
+}
+
+.xunit__body,
+.xroom__body {
+  position: absolute;
+  inset: 0;
+}
+
+.xunit__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 26rem;
+  padding: 0;
+}
+
+.xunit__stage {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 1rem;
+  padding: 7rem var(--margin) 2rem;
+  background: #d0cac4;
+  color: var(--c-night);
+}
+
+.xunit__tabs,
+.xunit__mode {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+
+  button {
+    padding: 0.5rem 0.875rem;
+    border: 1px solid rgb(14 26 36 / 0.3);
+    background: none;
+    font-size: var(--fs-caption);
+    cursor: pointer;
+
+    &[aria-selected='true'],
+    &[aria-pressed='true'] {
+      border-color: var(--c-night);
+      background: var(--c-night);
+      color: var(--c-salt);
+    }
+  }
+}
+
+.xunit__visual {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+}
+
+.xunit__cutaway {
+  position: relative;
+  width: min(100%, calc((100vh - 13rem) * 2752 / 1536));
+  aspect-ratio: 2752 / 1536;
+}
+
+.xunit__img {
+  width: 100%;
+  height: 100%;
+  // the cutaway's own background blends into the stage
+  mask-image: radial-gradient(ellipse 64% 64% at 50% 50%, #000 70%, transparent 100%);
+}
+
+.xunit__outlines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+
+  polygon {
+    fill: transparent;
+    stroke: transparent;
+    stroke-width: 2;
+    vector-effect: non-scaling-stroke;
+    cursor: pointer;
+    transition:
+      fill 0.25s ease,
+      stroke 0.25s ease;
+
+    &.is-active {
+      fill: rgb(201 150 63 / 0.22);
+      stroke: var(--c-sun);
+    }
+  }
+}
+
+.xunit__room-label {
+  position: absolute;
+  display: grid;
+  padding: 0.5rem 0.75rem;
+  background: var(--c-night);
+  color: var(--c-salt);
+  font-size: var(--fs-caption);
+  pointer-events: none;
+  translate: -50% -50%;
+
+  strong {
+    font-family: var(--font-display);
+    font-size: var(--fs-lead);
+    font-weight: 400;
+  }
+}
+
+.xunit__plans {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 1rem;
+  background: var(--c-salt);
+
+  img {
+    max-height: calc(100vh - 16rem);
+    min-width: 0;
+  }
+}
+
+.xunit__panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  padding: 7.5rem 2.5rem 2.5rem;
+  overflow-y: auto;
+  background: var(--c-tide);
+}
+
+.xunit__title {
+  font-size: clamp(2.5rem, 1.5rem + 2.5vw, 3.75rem);
+  line-height: 1;
+}
+
+.xunit__facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem 1.5rem;
+  margin: 0;
+
+  dt {
+    font-size: var(--fs-caption);
+    color: var(--c-mist);
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  .is-available::before {
+    content: '';
+    display: inline-block;
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-right: 0.5rem;
+    border-radius: 50%;
+    background: var(--c-sun);
+  }
+
+  .is-sold {
+    color: var(--c-mist);
+  }
+}
+
+.xunit__label {
+  margin-bottom: 0.5rem;
+  font-size: var(--fs-caption);
+  color: var(--c-mist);
+}
+
+.xunit__rooms ul {
+  padding: 0;
+  list-style: none;
+
+  button {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    padding: 0.75rem 0;
+    border: 0;
+    border-bottom: 1px solid rgb(237 238 234 / 0.15);
+    background: none;
+    text-align: left;
+    cursor: pointer;
+
+    span:first-child {
+      font-family: var(--font-display);
+      font-size: var(--fs-lead);
+    }
+
+    span:last-child {
+      color: var(--c-mist);
+      font-size: var(--fs-caption);
+    }
+
+    &.is-active span:first-child {
+      color: var(--c-sun);
+    }
+  }
+}
+
+.xunit__view {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: var(--fs-caption);
+  text-align: left;
+  cursor: zoom-in;
+
+  img {
+    width: 100%;
+    aspect-ratio: 16 / 7;
+    object-fit: cover;
+  }
+}
+
+.xunit__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: auto;
+}
+
+.xunit__viewer {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 1rem;
+  padding: 5.5rem var(--margin) 2rem;
+  background: var(--c-night);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  p {
+    font-family: var(--font-display);
+    font-size: var(--fs-h3);
+  }
+
+  .button {
+    justify-self: start;
+  }
+}
+
+@media (max-width: 1023px) {
+  .xunit__body {
+    grid-template-columns: 1fr;
+    overflow-y: auto;
+  }
+
+  .xunit__stage {
+    padding-top: 6.5rem;
+  }
+
+  .xunit__cutaway {
+    width: 100%;
+  }
+
+  .xunit__panel {
+    padding-top: 2.5rem;
+    overflow: visible;
+  }
+
+  .xunit__viewer {
+    position: fixed;
+  }
+}
+
+@media (max-width: 767px) {
+  .xbar .minimap__label,
+  .xbar .button {
+    display: none;
+  }
+
+  .xunit__panel {
+    padding: 2rem var(--margin) 3rem;
+  }
+
+  .xunit__plans {
+    flex-direction: column;
+  }
+}
+
+.xroom {
+  .xbar {
+    background: linear-gradient(rgb(14 26 36 / 0.7), rgb(14 26 36 / 0));
+  }
+}
+
+.xroom__frame {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 50%;
+    background: linear-gradient(rgb(14 26 36 / 0), rgb(14 26 36 / 0.6));
+    pointer-events: none;
+  }
+}
+
+.xroom__media {
+  position: absolute;
+  inset: -4%;
+}
+
+.xroom__photos {
+  position: absolute;
+  inset: 0;
+}
+
+.xroom__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+
+.xroom__spots {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.xroom__spot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2rem;
+  height: 2rem;
+  margin: -1rem 0 0 -1rem;
+  border: 1px solid var(--c-salt);
+  border-radius: 50%;
+  background: rgb(14 26 36 / 0.35);
+  cursor: pointer;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0.75rem;
+    height: 1px;
+    background: var(--c-salt);
+    translate: -50% -50%;
+    transition: rotate 0.3s ease;
+  }
+
+  &::after {
+    rotate: 90deg;
+  }
+
+  &[aria-expanded='true'] {
+    border-color: var(--c-sun);
+    background: var(--c-sun);
+
+    &::after {
+      rotate: 0deg;
+    }
+  }
+}
+
+.xroom__arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid rgb(237 238 234 / 0.5);
+  background: rgb(14 26 36 / 0.3);
+  font-size: 1.25rem;
+  cursor: pointer;
+  translate: 0 -50%;
+
+  &--prev {
+    left: var(--margin);
+  }
+
+  &--next {
+    right: var(--margin);
+  }
+}
+
+.xroom__caption {
+  position: absolute;
+  left: var(--margin);
+  bottom: calc(100% - var(--horizon));
+  z-index: 2;
+  pointer-events: none;
+}
+
+.xroom__title {
+  font-size: clamp(3.5rem, 1rem + 6vw, 7rem);
+  line-height: 1;
+}
+
+.xroom__meta {
+  margin-top: 0.75rem;
+  white-space: pre-line;
+  font-size: var(--fs-lead);
+  line-height: 1.35;
+}
+
+.xroom__card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 4;
+  width: 18rem;
+  padding: 1.25rem 1.25rem 1.5rem;
+  background: var(--c-night);
+
+  h4 {
+    margin: 0 0 0.5rem;
+    font-family: var(--font-display);
+    font-size: var(--fs-lead);
+    font-weight: 400;
+  }
+
+  p {
+    font-size: var(--fs-caption);
+    color: rgb(237 238 234 / 0.8);
+  }
+
+  button {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    width: 2rem;
+    height: 2rem;
+    border: 0;
+    background: none;
+    font-size: 1.25rem;
+    cursor: pointer;
+  }
+}
+
+.xroom__dock {
+  position: absolute;
+  right: var(--margin);
+  bottom: 2rem;
+  z-index: 2;
+  display: grid;
+  justify-items: end;
+  gap: 1rem;
+}
+
+.xroom__light {
+  display: flex;
+
+  button {
+    padding: 0.5rem 0.875rem;
+    border: 1px solid rgb(237 238 234 / 0.5);
+    background: rgb(14 26 36 / 0.35);
+    font-size: var(--fs-caption);
+    cursor: pointer;
+
+    &[aria-pressed='true'] {
+      border-color: var(--c-salt);
+      background: var(--c-salt);
+      color: var(--c-night);
+    }
+  }
+}
+
+.xroom__thumbs {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  button {
+    display: grid;
+    gap: 0.25rem;
+    width: 7.5rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: 0.75rem;
+    text-align: left;
+    opacity: 0.65;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+
+    &[aria-current='true'],
+    &:hover {
+      opacity: 1;
+    }
+
+    &[aria-current='true'] img {
+      outline: 2px solid var(--c-salt);
+      outline-offset: -2px;
+    }
+  }
+
+  img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+}
+
+.xroom__list {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .xroom__body {
+    overflow-y: auto;
+  }
+
+  .xroom__frame {
+    position: relative;
+    height: 62svh;
+  }
+
+  .xroom__spots,
+  .xroom__arrow {
+    display: none;
+  }
+
+  .xroom__caption {
+    bottom: auto;
+    top: calc(62svh - 9rem);
+  }
+
+  .xroom__title {
+    font-size: 3rem;
+  }
+
+  .xroom__meta {
+    font-size: var(--fs-body);
+  }
+
+  .xroom__dock {
+    position: static;
+    justify-items: start;
+    padding: 1.5rem var(--margin) 0;
+  }
+
+  .xroom__thumbs {
+    overflow-x: auto;
+    max-width: 100%;
+    scrollbar-width: none;
+  }
+
+  .xroom__list {
+    display: grid;
+    gap: 1rem;
+    margin: 0;
+    padding: 1.5rem var(--margin) 3rem;
+    list-style: none;
+
+    li {
+      display: grid;
+      gap: 0.25rem;
+    }
+
+    strong {
+      font-family: var(--font-display);
+      font-size: var(--fs-lead);
+      font-weight: 400;
+    }
+
+    span {
+      font-size: var(--fs-caption);
+      color: rgb(237 238 234 / 0.8);
+    }
+  }
+}
+
+.gl-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.xunit__gl {
+  mask-image: radial-gradient(ellipse 64% 64% at 50% 50%, #000 70%, transparent 100%);
+}
+
+.xunit__cutaway.has-gl .xunit__img,
+.xroom__media.has-gl .xroom__photos {
+  visibility: hidden;
+}
+
+:not(.has-gl) > .gl-image {
+  visibility: hidden;
+}

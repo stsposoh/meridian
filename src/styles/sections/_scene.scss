@@ -1,0 +1,101 @@
+.scene {
+  position: relative;
+  color: var(--c-salt);
+  background: var(--c-night);
+
+  &__stage {
+    position: relative;
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+  }
+
+  &__poster,
+  &__canvas,
+  &__gl {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  &:not(.is-live) &__gl {
+    visibility: hidden;
+  }
+
+  &__poster {
+    inset: -0.6% 0;
+    height: 101.2%;
+    object-fit: cover;
+  }
+
+  // legibility for copy on the horizon line over bright sand
+  &__stage::before {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    z-index: 1;
+    height: 55%;
+    background: linear-gradient(rgb(14 26 36 / 0), rgb(14 26 36 / 0.55));
+    pointer-events: none;
+  }
+
+  &.is-live &__poster {
+    visibility: hidden;
+  }
+
+  &__copy {
+    position: absolute;
+    z-index: 2;
+    left: var(--margin);
+    right: var(--margin);
+    bottom: calc(100% - var(--horizon));
+  }
+}
+
+.stills {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 60%;
+
+  &__layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: var(--pos-lg);
+
+    @media (max-width: 767px) {
+      object-position: var(--pos-sm);
+    }
+  }
+
+  &__gl {
+    position: absolute;
+    inset: 0;
+    z-index: 50;
+    width: 100%;
+    height: 100%;
+    visibility: hidden;
+
+    .is-gl & {
+      visibility: visible;
+    }
+  }
+
+  &__edge {
+    position: absolute;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    height: 1px;
+    background: rgb(237 238 234 / 0.7);
+  }
+}
+
+[data-block='lobby'] .scene__stage::before {
+  height: 65%;
+  background: linear-gradient(rgb(14 26 36 / 0), rgb(14 26 36 / 0.72));
+}

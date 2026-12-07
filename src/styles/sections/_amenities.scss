@@ -1,0 +1,233 @@
+.amenities__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: var(--gutter);
+  align-items: end;
+  margin-top: 4rem;
+}
+
+// The overview is cropped to the podium; hotspots live in the uncropped canvas so their % coordinates stay in source space.
+.amenities__stage {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1638 / 929;
+}
+
+.amenities__canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 156.25%;
+  transform: translate(-18%, -30%);
+
+  > img {
+    width: 100%;
+    height: auto;
+  }
+}
+
+.amenities__spot {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--c-salt);
+  font: inherit;
+  font-size: var(--fs-caption);
+  cursor: pointer;
+  transform: translate(-0.6rem, -50%);
+
+  &::before {
+    content: '';
+    flex-shrink: 0;
+    width: 1.2rem;
+    height: 1.2rem;
+    border: 2px solid var(--c-salt);
+    border-radius: 50%;
+    background: rgb(14 26 36 / 0.45);
+    transition:
+      background-color 0.3s ease,
+      border-color 0.3s ease;
+  }
+
+  span {
+    padding: 0.25rem 0.6rem;
+    border-radius: 2rem;
+    background: rgb(14 26 36 / 0.6);
+    white-space: nowrap;
+    opacity: 0;
+    transform: translate3d(-0.25rem, 0, 0);
+    transition:
+      opacity 0.3s ease,
+      transform 0.3s ease;
+  }
+
+  &:hover,
+  &:focus-visible,
+  &[aria-pressed='true'] {
+    z-index: 1;
+
+    &::before {
+      border-color: var(--c-sun);
+      background: var(--c-sun);
+    }
+
+    span {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  &:focus-visible {
+    outline: none;
+
+    &::before {
+      outline: 2px solid var(--c-sun);
+      outline-offset: 3px;
+    }
+  }
+}
+
+.amenities__view {
+  margin: 0;
+  container-type: inline-size;
+
+  img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 50cqi 50cqi 0 0;
+  }
+
+  figcaption {
+    display: grid;
+    gap: 0.25rem;
+    margin-top: 1.25rem;
+  }
+}
+
+.amenities__view-name,
+.amenities__zone-name {
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  line-height: 1.1;
+}
+
+.amenities__view-text,
+.amenities__zone-text {
+  max-width: 34ch;
+  color: var(--c-tide);
+}
+
+.amenities__zones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  margin-top: 2.5rem;
+
+  button {
+    padding: 0.25rem 0;
+    border: 0;
+    border-bottom: 1px solid transparent;
+    background: none;
+    color: var(--c-tide);
+    font: inherit;
+    cursor: pointer;
+    transition:
+      color 0.3s ease,
+      border-color 0.3s ease;
+
+    &:hover,
+    &[aria-pressed='true'] {
+      color: var(--c-night);
+      border-color: currentcolor;
+    }
+  }
+
+  img,
+  .amenities__zone-text {
+    display: none;
+  }
+
+  .amenities__zone-name {
+    font-family: inherit;
+    font-size: var(--fs-body);
+  }
+}
+
+@media (max-width: 767px) {
+  .amenities__grid {
+    display: block;
+    margin-top: 2.5rem;
+    margin-inline: calc(var(--margin) * -1);
+  }
+
+  .amenities__spot,
+  .amenities__view {
+    display: none;
+  }
+
+  .amenities__zones {
+    flex-wrap: nowrap;
+    gap: var(--gutter);
+    margin-inline: calc(var(--margin) * -1);
+    padding-inline: var(--margin);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--margin);
+    scrollbar-width: none;
+
+    li {
+      flex: 0 0 72vw;
+      scroll-snap-align: start;
+    }
+
+    button {
+      display: grid;
+      gap: 0.25rem;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      text-align: left;
+      color: var(--c-night);
+      cursor: default;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      margin-bottom: 0.75rem;
+    }
+
+    .amenities__zone-text {
+      display: block;
+      font-size: var(--fs-caption);
+    }
+
+    .amenities__zone-name {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+    }
+  }
+}
+
+.amenities__view {
+  position: relative;
+
+  &.has-gl > img {
+    visibility: hidden;
+  }
+}
+
+.amenities__view .amenities__gl {
+  inset: 0 0 auto;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  border-radius: 50cqi 50cqi 0 0;
+}

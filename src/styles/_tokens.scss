@@ -1,0 +1,39 @@
+$bp-sm: 390px;
+$bp-md: 768px;
+$bp-lg: 1024px;
+$bp-xl: 1440px;
+
+:root {
+  --c-night: #0e1a24;
+  --c-tide: #1f3340;
+  --c-salt: #edeeea;
+  --c-stone: #d6ccbd;
+  --c-mist: #8a979e;
+  --c-sun: #c9963f;
+
+  --font-display: 'Bodoni Moda', 'Didot', 'Bodoni 72', serif;
+  --font-text: 'Hanken Grotesk', system-ui, sans-serif;
+  --font-script: 'Great Vibes', 'Snell Roundhand', cursive;
+
+  --fs-caption: 0.875rem;
+  --fs-body: 1.125rem;
+  --fs-lead: 1.5rem;
+  --fs-h3: 2rem;
+  // 56px @1024 → 72px @1440
+  --fs-h2: clamp(3.5rem, 1.0385rem + 3.8462vw, 4.5rem);
+  --fs-hero: min(30vw, 30rem);
+
+  --lh-tight: 1;
+  --lh-heading: 1.1;
+  --lh-body: 1.5;
+  --measure: 60ch;
+
+  --grid-cols: 12;
+  // 20px @390 → 64px @1440
+  --margin: clamp(1.25rem, 0.2286rem + 4.1905vw, 4rem);
+  --gutter: clamp(0.75rem, 0.4286rem + 1.3187vw, 1.5rem);
+  --horizon: 78vh;
+
+  --ease-level: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-level: 1s;
+}

@@ -1,0 +1,17 @@
+# Dependencies and build output
+node_modules/
+dist/
+
+# OS noise
+.DS_Store
+
+# Source renders, video and photo references (110 MB); the site ships the web derivatives in public/assets
+assets-src/
+
+# Local AI tooling: agent configs (CLAUDE.md and AGENTS.md are symlinks to a local folder), Playwright runs
+.claude/
+.cursor/
+.cursorignore
+.playwright-mcp/
+AGENTS.md
+CLAUDE.md

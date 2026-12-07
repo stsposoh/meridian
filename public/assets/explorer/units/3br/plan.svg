@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 1040" width="680" height="1040" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="#EDEEEA"/>
+<g transform="scale(40)">
+<text x="3.2" y="1.3" font-size="0.75" fill="#0E1A24">3 BR Corner</text>
+<text x="3.2" y="2.15" font-size="0.42" fill="#8A979E">Floors 13–24 · tower end, three facades</text>
+<g transform="translate(3.2,5.800000000000001)">
+<path d="M5.0,-1.8 L10.6,-1.8 L10.6,18.8 L5.0,18.8 A6.8,6.8 0 0 1 -1.8,12.0 L-1.8,5.0 A6.8,6.8 0 0 1 5.0,-1.8 Z" fill="#D6CCBD"/>
+<clipPath id="clip-3br"><path d="M5,0 L10.6,0 L10.6,17 L5,17 A5,5 0 0 1 0,12 L0,5 A5,5 0 0 1 5,0 Z"/></clipPath>
+<g clip-path="url(#clip-3br)">
+<rect x="0" y="9.5" width="6.4" height="7.5" fill="#F7F6F2" stroke="#0E1A24" stroke-width="0.12"/>
+<rect x="6.4" y="11.5" width="4.199999999999999" height="5.5" fill="#F7F6F2" stroke="#0E1A24" stroke-width="0.05" stroke-dasharray="0.25 0.18"/>
+<rect x="6.4" y="9.5" width="4.199999999999999" height="2.0" fill="#F7F6F2" stroke="#0E1A24" stroke-width="0.12"/>
+<rect x="0" y="0" width="4.6" height="6.0" fill="#F7F6F2" stroke="#0E1A24" stroke-width="0.12"/>
+<rect x="4.6" y="0" width="3.2" height="4.2" fill="#F7F6F2" stroke="#0E1A24" stroke-width="0.12"/>
+<rect x="7.8" y="0" width="2.8" height="4.2" fill="#F7F6F2" stroke="#0E1A24" stroke-width="0.12"/>
+<rect x="0" y="6.0" width="3.2" height="3.5" fill="#F7F6F2" stroke="#0E1A24" stroke-width="0.12"/>
+<rect x="3.2" y="6.0" width="1.3999999999999995" height="3.5" fill="#F7F6F2" stroke="#0E1A24" stroke-width="0.12"/>
+<rect x="4.6" y="4.2" width="2.4000000000000004" height="2.8" fill="#F7F6F2" stroke="#0E1A24" stroke-width="0.12"/>
+<rect x="7.0" y="4.2" width="3.5999999999999996" height="2.8" fill="#F7F6F2" stroke="#0E1A24" stroke-width="0.12"/>
+<rect x="4.6" y="7.0" width="6.0" height="2.5" fill="#F7F6F2" stroke="#0E1A24" stroke-width="0.05" stroke-dasharray="0.25 0.18"/>
+</g>
+<path d="M5,0 L10.6,0 L10.6,17 L5,17 A5,5 0 0 1 0,12 L0,5 A5,5 0 0 1 5,0 Z" fill="none" stroke="#0E1A24" stroke-width="0.22"/>
+<line x1="5" y1="17.18" x2="10.6" y2="17.18" stroke="#8A979E" stroke-width="0.08"/>
+<line x1="5" y1="-0.18" x2="10.6" y2="-0.18" stroke="#8A979E" stroke-width="0.08"/>
+<line x1="-0.18" y1="5" x2="-0.18" y2="12" stroke="#8A979E" stroke-width="0.08"/>
+<path d="M5.000,17.180 A5.18,5.18 0 0 1 -0.180,12.000" fill="none" stroke="#8A979E" stroke-width="0.08"/>
+<path d="M-0.180,5.000 A5.18,5.18 0 0 1 5.000,-0.180" fill="none" stroke="#8A979E" stroke-width="0.08"/>
+<text x="3.80" y="13.20" font-size="0.42" text-anchor="middle" fill="#0E1A24">Living &amp; dining</text>
+<text x="3.80" y="13.72" font-size="0.34" text-anchor="middle" fill="#8A979E">43 m²</text>
+<text x="8.50" y="14.20" font-size="0.42" text-anchor="middle" fill="#0E1A24">Kitchen</text>
+<text x="8.50" y="14.72" font-size="0.34" text-anchor="middle" fill="#8A979E">23 m²</text>
+<text x="8.50" y="10.45" font-size="0.32" text-anchor="middle" fill="#0E1A24">Pantry &amp; powder</text>
+<text x="8.50" y="10.87" font-size="0.26" text-anchor="middle" fill="#8A979E">8 m²</text>
+<text x="2.70" y="3.55" font-size="0.36" text-anchor="middle" fill="#0E1A24">Master bedroom</text>
+<text x="2.70" y="4.01" font-size="0.29" text-anchor="middle" fill="#8A979E">22 m²</text>
+<text x="6.20" y="2.05" font-size="0.34" text-anchor="middle" fill="#0E1A24">Bedroom 2</text>
+<text x="6.20" y="2.49" font-size="0.27" text-anchor="middle" fill="#8A979E">13 m²</text>
+<text x="9.20" y="2.05" font-size="0.34" text-anchor="middle" fill="#0E1A24">Bedroom 3</text>
+<text x="9.20" y="2.49" font-size="0.27" text-anchor="middle" fill="#8A979E">12 m²</text>
+<text x="1.90" y="7.70" font-size="0.3" text-anchor="middle" fill="#0E1A24">Master bath</text>
+<text x="1.90" y="8.10" font-size="0.24" text-anchor="middle" fill="#8A979E">11 m²</text>
+<text x="3.90" y="7.70" font-size="0.26" text-anchor="middle" fill="#0E1A24">Dressing</text>
+<text x="3.90" y="8.06" font-size="0.21" text-anchor="middle" fill="#8A979E">5 m²</text>
+<text x="5.80" y="5.55" font-size="0.32" text-anchor="middle" fill="#0E1A24">Bath</text>
+<text x="5.80" y="5.97" font-size="0.26" text-anchor="middle" fill="#8A979E">7 m²</text>
+<text x="8.80" y="5.55" font-size="0.34" text-anchor="middle" fill="#0E1A24">Entry</text>
+<text x="8.80" y="5.99" font-size="0.27" text-anchor="middle" fill="#8A979E">10 m²</text>
+<text x="7.60" y="8.20" font-size="0.34" text-anchor="middle" fill="#0E1A24">Hall</text>
+<text x="7.60" y="8.64" font-size="0.27" text-anchor="middle" fill="#8A979E">15 m²</text>
+<g transform="translate(10.6,5.6) rotate(90)"><path d="M-0.35,-0.7 L0,-0.15 L0.35,-0.7" fill="none" stroke="#0E1A24" stroke-width="0.08"/><text x="0.55" y="-0.3" font-size="0.32" fill="#8A979E">Entry</text></g>
+<text x="5.3" y="19.7" font-size="0.36" text-anchor="middle" fill="#8A979E">Sea ↓</text>
+</g></g></svg>

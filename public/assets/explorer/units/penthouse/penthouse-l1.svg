@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1456 1040" width="1456" height="1040" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="#EDEEEA"/>
+<g transform="scale(40)">
+<text x="3.2" y="1.3" font-size="0.75" fill="#0E1A24">Penthouse · level 1</text>
+<text x="3.2" y="2.15" font-size="0.42" fill="#8A979E">Floor 25 · full floor, four facades</text>
+<g transform="translate(3.2,5.800000000000001)">
+<path d="M5.0,-1.8 L25.0,-1.8 A6.8,6.8 0 0 1 31.8,5.0 L31.8,12.0 A6.8,6.8 0 0 1 25.0,18.8 L5.0,18.8 A6.8,6.8 0 0 1 -1.8,12.0 L-1.8,5.0 A6.8,6.8 0 0 1 5.0,-1.8 Z" fill="#D6CCBD"/>
+<clipPath id="clip-penthouse-l1"><path d="M5,0 L25,0 A5,5 0 0 1 30,5 L30,12 A5,5 0 0 1 25,17 L5,17 A5,5 0 0 1 0,12 L0,5 A5,5 0 0 1 5,0 Z"/></clipPath>
+<g clip-path="url(#clip-penthouse-l1)">
+<rect x="7" y="9.5" width="12" height="7.5" fill="#F7F6F2" stroke="#0E1A24" stroke-width="0.12"/>
+<rect x="19" y="9.5" width="6" height="7.5" fill="#F7F6F2" stroke="#0E1A24" stroke-width="0.12"/>
+<rect x="0" y="9.5" width="7" height="7.5" fill="#F7F6F2" stroke="#0E1A24" stroke-width="0.12"/>
+<rect x="0" y="4.0" width="4.5" height="5.5" fill="#F7F6F2" stroke="#0E1A24" stroke-width="0.12"/>
+<rect x="4.5" y="4.0" width="2.5" height="5.5" fill="#F7F6F2" stroke="#0E1A24" stroke-width="0.12"/>
+<rect x="0" y="0" width="7" height="4.0" fill="#F7F6F2" stroke="#0E1A24" stroke-width="0.12"/>
+<rect x="7" y="0" width="5.5" height="4.0" fill="#F7F6F2" stroke="#0E1A24" stroke-width="0.12"/>
+<rect x="12.5" y="0" width="5.0" height="4.5" fill="#C9C3B8" stroke="#0E1A24" stroke-width="0.12"/>
+<rect x="7" y="4.0" width="5.5" height="5.5" fill="#F7F6F2" stroke="#0E1A24" stroke-width="0.05" stroke-dasharray="0.25 0.18"/>
+<rect x="12.5" y="4.5" width="5.0" height="5.0" fill="#F7F6F2" stroke="#0E1A24" stroke-width="0.05" stroke-dasharray="0.25 0.18"/>
+<rect x="17.5" y="4.5" width="2.5" height="3.0" fill="#F7F6F2" stroke="#0E1A24" stroke-width="0.12"/>
+<rect x="20" y="4.5" width="2" height="3.0" fill="#F7F6F2" stroke="#0E1A24" stroke-width="0.12"/>
+<rect x="22" y="4.5" width="3" height="3.0" fill="#F7F6F2" stroke="#0E1A24" stroke-width="0.12"/>
+<rect x="17.5" y="0" width="7.5" height="4.5" fill="#F7F6F2" stroke="#0E1A24" stroke-width="0.12"/>
+<rect x="25" y="9.5" width="5" height="7.5" fill="#F7F6F2" stroke="#0E1A24" stroke-width="0.12"/>
+<rect x="25" y="0" width="5" height="7.5" fill="#F7F6F2" stroke="#0E1A24" stroke-width="0.12"/>
+<rect x="17.5" y="7.5" width="12.5" height="2.0" fill="#F7F6F2" stroke="#0E1A24" stroke-width="0.12"/>
+<rect x="17.4" y="7.57" width="0.20000000000000284" height="1.8599999999999994" fill="#F7F6F2"/>
+</g>
+<path d="M5,0 L25,0 A5,5 0 0 1 30,5 L30,12 A5,5 0 0 1 25,17 L5,17 A5,5 0 0 1 0,12 L0,5 A5,5 0 0 1 5,0 Z" fill="none" stroke="#0E1A24" stroke-width="0.22"/>
+<line x1="5" y1="17.18" x2="25" y2="17.18" stroke="#8A979E" stroke-width="0.08"/>
+<line x1="5" y1="-0.18" x2="25" y2="-0.18" stroke="#8A979E" stroke-width="0.08"/>
+<line x1="-0.18" y1="5" x2="-0.18" y2="12" stroke="#8A979E" stroke-width="0.08"/>
+<line x1="30.18" y1="5" x2="30.18" y2="12" stroke="#8A979E" stroke-width="0.08"/>
+<path d="M25.000,-0.180 A5.18,5.18 0 0 1 30.180,5.000" fill="none" stroke="#8A979E" stroke-width="0.08"/>
+<path d="M-0.180,5.000 A5.18,5.18 0 0 1 5.000,-0.180" fill="none" stroke="#8A979E" stroke-width="0.08"/>
+<path d="M30.180,12.000 A5.18,5.18 0 0 1 25.000,17.180" fill="none" stroke="#8A979E" stroke-width="0.08"/>
+<path d="M5.000,17.180 A5.18,5.18 0 0 1 -0.180,12.000" fill="none" stroke="#8A979E" stroke-width="0.08"/>
+<text x="13.00" y="13.20" font-size="0.5" text-anchor="middle" fill="#0E1A24">Great room</text>
+<text x="13.00" y="13.80" font-size="0.40" text-anchor="middle" fill="#8A979E">90 m²</text>
+<text x="22.00" y="13.20" font-size="0.42" text-anchor="middle" fill="#0E1A24">Chef's kitchen</text>
+<text x="22.00" y="13.72" font-size="0.34" text-anchor="middle" fill="#8A979E">45 m²</text>
+<text x="4.00" y="13.20" font-size="0.42" text-anchor="middle" fill="#0E1A24">Master suite</text>
+<text x="4.00" y="13.72" font-size="0.34" text-anchor="middle" fill="#8A979E">47 m²</text>
+<text x="2.65" y="6.70" font-size="0.34" text-anchor="middle" fill="#0E1A24">Master bath</text>
+<text x="2.65" y="7.14" font-size="0.27" text-anchor="middle" fill="#8A979E">25 m²</text>
+<text x="5.75" y="6.70" font-size="0.3" text-anchor="middle" fill="#0E1A24">Dressing</text>
+<text x="5.75" y="7.10" font-size="0.24" text-anchor="middle" fill="#8A979E">14 m²</text>
+<text x="4.30" y="2.35" font-size="0.38" text-anchor="middle" fill="#0E1A24">Study</text>
+<text x="4.30" y="2.83" font-size="0.30" text-anchor="middle" fill="#8A979E">23 m²</text>
+<text x="9.75" y="1.95" font-size="0.36" text-anchor="middle" fill="#0E1A24">Media room</text>
+<text x="9.75" y="2.41" font-size="0.29" text-anchor="middle" fill="#8A979E">22 m²</text>
+<text x="15.00" y="2.20" font-size="0.34" text-anchor="middle" fill="#0E1A24">Lift &amp; stair</text>
+<text x="9.75" y="6.70" font-size="0.36" text-anchor="middle" fill="#0E1A24">Gallery</text>
+<text x="9.75" y="7.16" font-size="0.29" text-anchor="middle" fill="#8A979E">30 m²</text>
+<text x="15.00" y="6.95" font-size="0.36" text-anchor="middle" fill="#0E1A24">Foyer</text>
+<text x="15.00" y="7.41" font-size="0.29" text-anchor="middle" fill="#8A979E">25 m²</text>
+<text x="18.75" y="5.95" font-size="0.24" text-anchor="middle" fill="#0E1A24">Stair to roof</text>
+<text x="18.75" y="6.29" font-size="0.19" text-anchor="middle" fill="#8A979E">8 m²</text>
+<text x="21.00" y="5.95" font-size="0.26" text-anchor="middle" fill="#0E1A24">Powder</text>
+<text x="21.00" y="6.31" font-size="0.21" text-anchor="middle" fill="#8A979E">6 m²</text>
+<text x="23.50" y="5.95" font-size="0.3" text-anchor="middle" fill="#0E1A24">Pantry</text>
+<text x="23.50" y="6.35" font-size="0.24" text-anchor="middle" fill="#8A979E">9 m²</text>
+<text x="21.25" y="2.20" font-size="0.34" text-anchor="middle" fill="#0E1A24">Staff &amp; laundry</text>
+<text x="21.25" y="2.64" font-size="0.27" text-anchor="middle" fill="#8A979E">34 m²</text>
+<text x="27.00" y="13.20" font-size="0.36" text-anchor="middle" fill="#0E1A24">Guest suite 1</text>
+<text x="27.00" y="13.66" font-size="0.29" text-anchor="middle" fill="#8A979E">32 m²</text>
+<text x="26.90" y="4.10" font-size="0.36" text-anchor="middle" fill="#0E1A24">Guest suite 2</text>
+<text x="26.90" y="4.56" font-size="0.29" text-anchor="middle" fill="#8A979E">32 m²</text>
+<text x="23.75" y="8.45" font-size="0.3" text-anchor="middle" fill="#0E1A24">Hall</text>
+<text x="23.75" y="8.85" font-size="0.24" text-anchor="middle" fill="#8A979E">25 m²</text>
+<g transform="translate(15,4.5) rotate(0)"><path d="M-0.35,-0.7 L0,-0.15 L0.35,-0.7" fill="none" stroke="#0E1A24" stroke-width="0.08"/><text x="0.55" y="-0.3" font-size="0.32" fill="#8A979E">Entry</text></g>
+<text x="15.0" y="19.7" font-size="0.36" text-anchor="middle" fill="#8A979E">Sea ↓</text>
+</g></g></svg>
