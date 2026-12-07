@@ -28,7 +28,7 @@ export function createFrameScene({ id, canvas, count, src, focal, trim = 0, prio
   let loading = false;
   let drawn = null;
 
-  const scene = { id, canvas, count, frame: 0, rect: { x: 0, y: 0, w: 1, h: 1 } };
+  const scene = { id, canvas, count, frame: 0, position: 0, rect: { x: 0, y: 0, w: 1, h: 1 } };
 
   function nearestLoaded(index) {
     for (let d = 0; d < count; d += 1) {
@@ -39,7 +39,8 @@ export function createFrameScene({ id, canvas, count, src, focal, trim = 0, prio
   }
 
   function draw() {
-    const img = nearestLoaded(scene.frame);
+    const base = Math.floor(scene.position);
+    const img = nearestLoaded(base);
     if (!img) return;
     const w = canvas.width;
     const h = canvas.height;
@@ -48,6 +49,14 @@ export function createFrameScene({ id, canvas, count, src, focal, trim = 0, prio
     const sh = img.naturalHeight - sy * 2;
     const r = coverRect(img.naturalWidth, sh, w, h, focal[size]);
     ctx.drawImage(img, 0, sy, img.naturalWidth, sh, r.x, r.y, r.w, r.h);
+    // Blend in the next frame by the fractional position: slow scroll (inertia tail) moves smoothly instead of stepping.
+    const next = frames[base + 1];
+    const mix = scene.position - base;
+    if (next && mix > 0.02 && img === frames[base]) {
+      ctx.globalAlpha = mix;
+      ctx.drawImage(next, 0, sy, img.naturalWidth, sh, r.x, r.y, r.w, r.h);
+      ctx.globalAlpha = 1;
+    }
     drawn = img;
     scene.image = img;
     scene.crop = [sy / img.naturalHeight, sh / img.naturalHeight];
@@ -84,9 +93,10 @@ export function createFrameScene({ id, canvas, count, src, focal, trim = 0, prio
   };
 
   scene.setProgress = (progress) => {
-    const index = Math.round(Math.min(Math.max(progress, 0), 1) * (count - 1));
-    if (index === scene.frame && drawn) return;
-    scene.frame = index;
+    const position = Math.min(Math.max(progress, 0), 1) * (count - 1);
+    if (Math.abs(position - scene.position) < 0.01 && drawn) return;
+    scene.position = position;
+    scene.frame = Math.round(position);
     draw();
   };
 

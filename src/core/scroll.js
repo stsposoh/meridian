@@ -13,7 +13,7 @@ let lenis = null;
 export function initScroll() {
   if (reducedMotion) return null;
 
-  lenis = new Lenis({ autoRaf: false, anchors: true });
+  lenis = new Lenis({ autoRaf: false, anchors: true, lerp: 0.075 });
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add((time) => lenis.raf(time * 1000));
   gsap.ticker.lagSmoothing(0);

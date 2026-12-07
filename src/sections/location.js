@@ -12,6 +12,6 @@ export function initLocation(section, data) {
   });
 
   return {
-    draw: (scene) => placeHotspots(items, scene.rect, scene.frame),
+    draw: (scene) => placeHotspots(items, scene.rect, scene.position),
   };
 }
